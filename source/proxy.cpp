@@ -103,7 +103,7 @@ static void cleanup_http_client() {
 static bool fetch_sponsorblock(const char* video_id, char* response_buf, size_t buf_size) {
     char url[512];
     snprintf(url, sizeof(url),
-             "https://sponsor.ajay.app/api/skipSegments?videoID=%s&categories=[\"sponsor\",\"intro\",\"outro\",\"interaction\",\"selfpromo\",\"preview\",\"music_offtopic\"]",
+             "https://sponsor.ajay.app/api/skipSegments?videoID=%s&categories=[\"sponsor\",\"intro\",\"outro\",\"interaction\",\"selfpromo\",\"preview\",\"music_offtopic\",\"filler\",\"exclusive_access\",\"poi_highlight\",\"chapter\",\"hook\"]",
              video_id);
 
     PROXY_LOG("Fetching: %s", url);
