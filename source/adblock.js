@@ -12,9 +12,6 @@
 
     // Additional recursive pass for blocking ads.
     var adKeys = new Set([
-      'adPlacements',
-      'playerAds',
-      'adSlots',
       'adSlotRenderer',
       'inFeedAdLayoutRenderer',
       'promotedVideoRenderer',

@@ -19,6 +19,7 @@ bool try_extract_script_from_candidate(uint64_t candidate,
                                        std::string& out,
                                        StringLikeLayout* out_layout = nullptr);
 
+bool get_sponsorblock_js_config(std::string& categories_js, std::string& skip_mode);
 bool ensure_js_payload_loaded();
 bool get_sponsorblock_config_json(char* out, size_t out_size);
 bool save_sponsorblock_config_json(const char* json, size_t length);

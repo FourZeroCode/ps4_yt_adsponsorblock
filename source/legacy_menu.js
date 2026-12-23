@@ -182,8 +182,7 @@
       });
     }
 
-    // Direct native-controller entry point. Unlike the Options key handler,
-    // this opens the menu everywhere.
+    // Direct native-controller entry point.
     window.__mhOpenLegacyMenu = function() {
       openMenu();
     };

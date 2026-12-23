@@ -128,7 +128,7 @@ __MH_SPONSORBLOCK_MODULE__
 __MH_LEGACY_MENU_MODULE__
   __MH_CONTROLLER_LEGEND_MODULE__
   __MH_SCREEN_DIMMER_MODULE__
-  __MH_CONTROLLER_INPUT_MODULE____MH_COBALT_INTEGRATION_MODULE__  // Preconfigured user plugin slots. Their contents are loaded from the PS4 plugins folder at startup.
+  __MH_CONTROLLER_INPUT_MODULE____MH_COBALT_INTEGRATION_MODULE__  // Preconfigured user plugin slots.
   __MH_PLUGIN_1__
   __MH_PLUGIN_2__
   __MH_PLUGIN_3__

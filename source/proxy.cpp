@@ -1,6 +1,7 @@
 #include "proxy.h"
 #include "update_checker.h"
 #include "util.h"
+#include "controller_input.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -103,7 +104,7 @@ static void cleanup_http_client() {
 static bool fetch_sponsorblock(const char* video_id, char* response_buf, size_t buf_size) {
     char url[512];
     snprintf(url, sizeof(url),
-             "https://sponsor.ajay.app/api/skipSegments?videoID=%s&categories=[\"sponsor\",\"intro\",\"outro\",\"interaction\",\"selfpromo\",\"preview\",\"music_offtopic\",\"filler\",\"exclusive_access\",\"poi_highlight\",\"chapter\",\"hook\"]",
+             "https://sponsor.ajay.app/api/skipSegments?videoID=%s&categories=[\"sponsor\",\"intro\",\"outro\",\"interaction\",\"selfpromo\",\"preview\",\"music_offtopic\",\"filler\",\"exclusive_access\",\"poi_highlight\",\"chapter\",\"hook\"]&actionTypes=%%5B%%22skip%%22%%2C%%22poi%%22%%2C%%22chapter%%22%%2C%%22full%%22%%5D",
              video_id);
 
     PROXY_LOG("Fetching: %s", url);
@@ -206,6 +207,31 @@ static void handle_client(OrbisNetId client_sock) {
     request_buf[received] = '\0';
 
     PROXY_LOG("Request: %.100s", request_buf);
+
+    // Native PS4 controller -> JavaScript menu bridge.
+    if (strncmp(request_buf, "GET /__controller_state ", 24) == 0) {
+        char body[320] = {0};
+        if (controller_input_init()) {
+            controller_input_read_json(body, sizeof(body));
+        } else {
+            snprintf(body, sizeof(body),
+                     "{\"available\":false,\"up\":false,\"down\":false,\"r3\":false}");
+        }
+
+        int body_len = (int)strlen(body);
+        int header_len = snprintf(response_buf, sizeof(response_buf),
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: application/json\r\n"
+            "Access-Control-Allow-Origin: *\r\n"
+            "Cache-Control: no-store\r\n"
+            "Connection: close\r\n"
+            "Content-Length: %d\r\n\r\n%s",
+            body_len, body);
+        if (header_len > 0 && header_len < (int)sizeof(response_buf))
+            sceNetSend(client_sock, response_buf, header_len, 0);
+        sceNetSocketClose(client_sock);
+        return;
+    }
 
     // Start a manual check using the same updater worker as the automatic check.
     if (strncmp(request_buf, "GET /__manual_update_check ", 27) == 0) {

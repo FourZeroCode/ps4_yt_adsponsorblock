@@ -35,8 +35,10 @@ typedef struct mh_hook_t {
 extern "C" {
 #endif
 /**
- * Compute a safe instruction boundary near `addr` that covers at least min_size.
- * Uses HDE64; returns the total size (0 on failure).
+ * Compute an instruction boundary near `addr` that covers at least min_size.
+ * Uses HDE64; returns the total size (0 on decode/limit failure). This only
+ * measures instruction boundaries; mh_install() separately relocates supported
+ * RIP-relative operands and relative branches when constructing the trampoline.
  */
 size_t mh_calc_prologue_len(uintptr_t addr, size_t min_size);
 
@@ -47,8 +49,11 @@ size_t mh_calc_prologue_len(uintptr_t addr, size_t min_size);
  *   - `hook->user_impl`   is your C callback called by the thunk
  *
  * On success:
- *   - `hook->orig_fn` points at the trampoline (cast to your typedef)
+ *   - `hook->orig_fn` points at the relocated trampoline (cast to your typedef)
  *   - `hook->installed` = true
+ *
+ * Installation fails closed if a relative operand cannot be represented from
+ * the trampoline (including short branches that would need expansion).
  */
 int mh_install(mh_hook_t *hook);
 

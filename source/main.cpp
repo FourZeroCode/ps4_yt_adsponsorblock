@@ -299,6 +299,7 @@ extern "C" s32 attr_public plugin_load(s32, const char**) {
   // Create directories
   sceKernelMkdir("/data/youtube", 0777);
   sceKernelMkdir("/data/youtube/dump", 0777);
+  sceKernelMkdir("/data/ytadsponsorblock/plugins", 0777);
 
   // Start SponsorBlock proxy server
   if (!start_sponsorblock_proxy()) {
