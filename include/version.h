@@ -1,2 +1,2 @@
 #pragma once
-#define PS4_YT_ADSPONSORBLOCK_VERSION "2.0.0"
+#define PS4_YT_ADSPONSORBLOCK_VERSION "2.1.0"
