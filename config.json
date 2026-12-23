@@ -8,13 +8,16 @@
     "music_offtopic",
     "preview",
     "filler",
-    "exclusive_access",
-    "poi_highlight",
-    "chapter",
     "hook"
   ],
   "skipMode": "confirm",
+  "skipButtonStyle": "style3",
+  "minSegmentDuration": 0.000000,
   "checkUpdatesOnStartup": true,
   "adBlockEnabled": true,
-  "sponsorBlockEnabled": true
+  "sponsorBlockEnabled": true,
+  "volumeControlEnabled": true,
+  "endCardsEnabled": false,
+  "upNextEnabled": false,
+  "hideVolumeButton": false
 }
