@@ -9,11 +9,15 @@ A GoldHEN plugin that blocks ads and skips sponsored segments on the PS4 YouTube
 
 - ✅ Automatic ad skipping
 - ✅ SponsorBlock integration - skip sponsored segments, intros, outros, and more
-- ✅ Enable or disable AdBlock and SponsorBlock independently
+- ✅ Independently enable or disable AdBlock and SponsorBlock
 - ✅ Three SponsorBlock skip modes: automatic, silent automatic, or confirmation
-- ✅ All changes take effect immediately - no YouTube restart required
+- ✅ Hide end cards and "Up next" messages
+- ✅ Ignore short SponsorBlock segments (1 second to 1 minute)
+- ✅ Adjust YouTube volume using the right stick
+- ✅ Rewind or fast-forward videos by 1, 3, or 5 seconds using touchpad gestures
+- ✅ Change video playback speed using a touchpad shortcut
+- ✅ Changes take effect immediately – no YouTube restart required
 - ✅ Native YouTube TV toast notifications
-- ✅ Plugin settings integrated into YouTube's native menus
 - ✅ Update Center with manual update checks and optional startup update checking
 - ✅ Local HTTP proxy server for SponsorBlock API access
 
@@ -85,6 +89,11 @@ Category labels and intended use follow SponsorBlock's category definitions. The
 AdlessTube settings are integrated into YouTube’s native Settings and video-player menus.
 
 The Update Center provides a manual update check and an option to check for updates when YouTube starts. Startup checking uses a cooldown to avoid checking GitHub on every launch. You can also run a manual check whenever you want.
+
+## Controller legend
+![Legend](.github/images/legendimage.png)
+
+Open the legend menu with a two-finger touch
 
 ## How it Works
 
