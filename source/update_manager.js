@@ -179,6 +179,12 @@
 
   // Show the welcome toast, then check for a pending update.
   setTimeout(function() {
-    showToast('Welcome to AdlessTube', 'By FourZeroCode & earthonion', 'https://www.gstatic.com/marketing-cms/assets/images/98/c6/59f93f6f4ac1a8e63612c5370193/favicon-1.png=s180', 5000);
+    showToast('Welcome to AdlessTube', 'By FourZeroCode & earthonion', 'https://www.gstatic.com/youtube/img/annotations/youtube.png', 2000);
     setTimeout(pollUpdateStatus, 1000);
   }, 2500);
+
+    // Controls Guide toast nessage.
+  setTimeout(function() {
+    showToast('Tap touchpad with 2 fingers', 'To open the Controls Guide', 'https://www.gstatic.com/marketing-cms/assets/images/98/c6/59f93f6f4ac1a8e63612c5370193/favicon-1.png=s180', 5000);
+    setTimeout(pollUpdateStatus, 1000);
+  }, 4500);
